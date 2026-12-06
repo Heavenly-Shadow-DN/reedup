@@ -28,16 +28,29 @@
 - Продакшен без `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY` не запускается: показывает экран настройки.
 - Подробности и чек-лист для нативной оболочки – в [docs/security.md](docs/security.md).
 
-## Скрипты
+## Запуск и публикация
+
+- Репозиторий: <https://github.com/Heavenly-Shadow-DN/reedup>
+- Точка входа: `index.html` → `src/main.tsx`
+- Скрипты запуска и сборки: `package.json`
+- Конфигурация Vercel: `vercel.json`
+- Dev-сервер и прокси книг: `vite.config.ts`
 
 ```powershell
 npm install
-npm run dev
+npm run dev      # http://127.0.0.1:5173
 npm test
-npm run build
+npm run build    # готовый сайт в dist/
 ```
+
+Импорт проекта в Vercel в один клик:
+<https://vercel.com/new/clone?repository-url=https://github.com/Heavenly-Shadow-DN/reedup>
+
+Перед публикацией создайте проект Supabase, примените миграции и задеплойте
+Edge Functions — пошагово в [docs/deploy.md](docs/deploy.md). Переменные
+окружения Vercel: `VITE_SUPABASE_URL` и `VITE_SUPABASE_ANON_KEY`.
 
 ## Статус
 
-Веб-часть готова: главная с каталогом, четыре тренировочных раздела, читалка, профиль с фото и статистикой, три юридических документа. 88 юнит-тестов, сборка с CSP.
+Веб-часть готова: главная с каталогом, четыре тренировочных раздела, читалка, профиль с фото и статистикой, три юридических документа. 94 юнит-теста, сборка с CSP.
 Дальше: нативные оболочки, Supabase-схема с RLS для истории, синхронизация outbox + delta pull, OTA.
