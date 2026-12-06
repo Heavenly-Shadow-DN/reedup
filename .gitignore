@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+*.local
+.env
+.env.*
+!.env.example
+.DS_Store
+android/.gradle/
+ios/App/Pods/
+dist-preview/
+
+# Служебные файлы агента и кеш браузера
+.zwork/
+supabase/.temp/
+
+# Тестовые книги: большой EPUB не тянем в git
+scripts/books/
+
+# Личные заметки в корне (README и правила проекта остаются)
+/*.md
+!/README.md
+!/AGENTS.md
